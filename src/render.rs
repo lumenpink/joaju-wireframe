@@ -1,4 +1,4 @@
-use crate::parser::{parse_wireframe, Widget, WireframeDiagram, WireframeRow};
+use crate::parser::{parse_wireframe, Widget, WireframeRow};
 use std::fmt::Write;
 
 pub fn escape_typst_string(text: &str) -> String {
