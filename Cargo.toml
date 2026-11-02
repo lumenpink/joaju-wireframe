@@ -1,6 +1,6 @@
 [package]
 name = "joaju-wireframe"
-version = "0.1.0-dev.20+20261102.06cd253"
+version = "0.1.0-dev.21+20261102.ad76af1"
 edition = "2021"
 description = "Declarative UI wireframes and mockups engine for Typst and SVG in Rust"
 license = "Apache-2.0"
