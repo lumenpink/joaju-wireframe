@@ -17,6 +17,10 @@ fn test_ci_workflow_kombinat_notification() {
         ci_yaml.contains("http://127.0.0.1:4040/api/cascade/dispatch"),
         "CI workflow must notify Kombinat cascade daemon on release"
     );
+    assert!(
+        ci_yaml.contains("http://172.17.0.1:4040/api/cascade/dispatch"),
+        "CI workflow must include docker bridge fallback for Kombinat"
+    );
 }
 
 #[test]
@@ -25,6 +29,10 @@ fn test_ci_workflow_no_jq_and_deduplicated_registry() {
     assert!(
         !ci_yaml.contains("jq "),
         "CI workflow must not depend on jq"
+    );
+    assert!(
+        ci_yaml.contains("python3 -c"),
+        "CI workflow must extract version using native python"
     );
     assert!(
         !ci_yaml.contains("[registries.lumen]"),
