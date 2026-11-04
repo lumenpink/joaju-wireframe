@@ -42,4 +42,8 @@ fn test_ci_workflow_no_jq_and_deduplicated_registry() {
         ci_yaml.contains("cargo publish --registry gambi"),
         "CI workflow must publish to registry gambi"
     );
+    assert!(
+        !ci_yaml.contains("Sovereign"),
+        "CI workflow must not contain imperialist words"
+    );
 }
