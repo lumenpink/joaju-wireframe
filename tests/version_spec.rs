@@ -18,3 +18,20 @@ fn test_ci_workflow_kombinat_notification() {
         "CI workflow must notify Kombinat cascade daemon on release"
     );
 }
+
+#[test]
+fn test_ci_workflow_no_jq_and_deduplicated_registry() {
+    let ci_yaml = std::fs::read_to_string(".forgejo/workflows/ci.yml").expect("ci.yml must exist");
+    assert!(
+        !ci_yaml.contains("jq "),
+        "CI workflow must not depend on jq"
+    );
+    assert!(
+        !ci_yaml.contains("[registries.lumen]"),
+        "CI workflow must not declare duplicate lumen registry"
+    );
+    assert!(
+        ci_yaml.contains("cargo publish --registry gambi"),
+        "CI workflow must publish to registry gambi"
+    );
+}
