@@ -1,0 +1,14 @@
+{
+  "abstract": "Projeto joaju-wireframe governado conforme a norma técnica GOST.",
+  "schema_version": 1,
+  "site_type": "library",
+  "slug": "joaju-wireframe",
+  "summary": "Módulo joaju-wireframe do ecossistema Joaju",
+  "tagline": "Repositório joaju-wireframe",
+  "tags": [
+    "gost",
+    "rust",
+    "joaju"
+  ],
+  "title": "joaju-wireframe"
+}
